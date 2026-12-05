@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: cash-register:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      APP_NAME: "Cash Register POS"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: "${APP_KEY:-}"
+      APP_URL: "${APP_URL:-http://localhost:8080}"
+      DB_CONNECTION: "${DB_CONNECTION:-sqlite}"
+    volumes:
+      - app_storage:/var/www/html/storage
+      - app_database:/var/www/html/database
+    networks:
+      - cash-register-net
+
+volumes:
+  app_storage:
+  app_database:
+
+networks:
+  cash-register-net:
+    driver: bridge
