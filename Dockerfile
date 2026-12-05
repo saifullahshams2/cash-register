@@ -22,6 +22,8 @@ RUN composer install \
 # Stage 3: Minimal PHP 8.5 + Nginx runtime
 FROM php:8.5-fpm-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/saifullahshams2/cash-register"
+
 # Install nginx and required PHP extensions
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 RUN apk add --no-cache nginx \
